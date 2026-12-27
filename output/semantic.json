@@ -1,0 +1,419 @@
+{
+  "strategy": "semantic",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "parameters": {
+    "threshold": 0.1248679667711258,
+    "threshold_percentile": 20
+  },
+  "document_chars": 4659,
+  "sentences": [
+    {
+      "text": "# Helios Labs Operations Handbook\n\nHelios Labs is fictional; this handbook describes a made-up observability platform for an educational example.",
+      "start_char": 0,
+      "end_char": 145
+    },
+    {
+      "text": "The Helios platform collects service health signals from applications and infrastructure.",
+      "start_char": 147,
+      "end_char": 236
+    },
+    {
+      "text": "Teams use the console to review metrics, search logs, and follow traces across service boundaries.",
+      "start_char": 237,
+      "end_char": 335
+    },
+    {
+      "text": "A workspace groups related services and sets the access rules used by its members.",
+      "start_char": 336,
+      "end_char": 418
+    },
+    {
+      "text": "Each signal includes a timestamp, source, and labels such as environment, region, and team.",
+      "start_char": 420,
+      "end_char": 511
+    },
+    {
+      "text": "Raw events are retained briefly; compact aggregates support longer trend analysis.",
+      "start_char": 512,
+      "end_char": 594
+    },
+    {
+      "text": "## Workspace Access\n\nWorkspace owners invite members by email and assign one of three roles.",
+      "start_char": 596,
+      "end_char": 688
+    },
+    {
+      "text": "Viewers can explore dashboards, operators can create alerts, and owners can also manage members and workspace settings.",
+      "start_char": 689,
+      "end_char": 808
+    },
+    {
+      "text": "Role changes take effect on the next request.",
+      "start_char": 809,
+      "end_char": 854
+    },
+    {
+      "text": "Use separate workspaces for production and testing when teams need a strong boundary.",
+      "start_char": 856,
+      "end_char": 941
+    },
+    {
+      "text": "Keep invitation links private, and review membership when people change teams.",
+      "start_char": 942,
+      "end_char": 1020
+    },
+    {
+      "text": "## Collecting Telemetry\n\nThe collector sends metrics, logs, and traces to an ingestion endpoint over an encrypted connection.",
+      "start_char": 1022,
+      "end_char": 1147
+    },
+    {
+      "text": "Before onboarding a service, confirm that its clock is synchronized and that its resource labels follow the team naming guide.",
+      "start_char": 1148,
+      "end_char": 1274
+    },
+    {
+      "text": "Inconsistent labels make cross-service searches harder.",
+      "start_char": 1275,
+      "end_char": 1330
+    },
+    {
+      "text": "Collectors buffer data during brief network interruptions, report queue depth, and retry with increasing delays.",
+      "start_char": 1332,
+      "end_char": 1444
+    },
+    {
+      "text": "Check collector and destination health before changing retry settings.",
+      "start_char": 1445,
+      "end_char": 1515
+    },
+    {
+      "text": "## Dashboards and Queries\n\nDashboards present a saved set of charts and query results.",
+      "start_char": 1517,
+      "end_char": 1603
+    },
+    {
+      "text": "Start with a time range that includes the event of interest, then add filters for the affected service and environment.",
+      "start_char": 1604,
+      "end_char": 1723
+    },
+    {
+      "text": "A narrow time range usually returns results faster and makes short-lived changes easier to see.",
+      "start_char": 1724,
+      "end_char": 1819
+    },
+    {
+      "text": "Queries combine label filters with text search.",
+      "start_char": 1821,
+      "end_char": 1868
+    },
+    {
+      "text": "Give saved queries clear names and note expected units; empty charts can indicate a time-range, label, or collector problem.",
+      "start_char": 1869,
+      "end_char": 1993
+    },
+    {
+      "text": "## Alert Policies\n\nAn alert policy evaluates a query on a schedule and opens an alert when its condition remains true for the configured duration.",
+      "start_char": 1995,
+      "end_char": 2141
+    },
+    {
+      "text": "Choose a condition that reflects user impact rather than a noisy internal fluctuation.",
+      "start_char": 2142,
+      "end_char": 2228
+    },
+    {
+      "text": "Set a recovery condition so that the alert closes when the service returns to normal.",
+      "start_char": 2229,
+      "end_char": 2314
+    },
+    {
+      "text": "Before enabling a policy, preview recent data and confirm its notification route reaches the responsible team.",
+      "start_char": 2316,
+      "end_char": 2426
+    },
+    {
+      "text": "Include a concise summary, dashboard link, and first troubleshooting step.",
+      "start_char": 2427,
+      "end_char": 2501
+    },
+    {
+      "text": "## Responding to Incidents\n\nWhen an alert fires, the on-call operator acknowledges it and checks the linked chart, recent deployments, and related service health.",
+      "start_char": 2503,
+      "end_char": 2665
+    },
+    {
+      "text": "Record the observed impact and the time it began.",
+      "start_char": 2666,
+      "end_char": 2715
+    },
+    {
+      "text": "If the alert is not actionable, keep it open while gathering evidence rather than immediately silencing it.",
+      "start_char": 2716,
+      "end_char": 2823
+    },
+    {
+      "text": "For a broad outage, assign one person to coordinate updates and another to investigate.",
+      "start_char": 2825,
+      "end_char": 2912
+    },
+    {
+      "text": "Share verified facts and the next update time in the incident channel.",
+      "start_char": 2913,
+      "end_char": 2983
+    },
+    {
+      "text": "Avoid making several unrelated changes at once; a small, reversible change is easier to evaluate and undo.",
+      "start_char": 2984,
+      "end_char": 3090
+    },
+    {
+      "text": "After recovery, capture the timeline and follow-up owners.",
+      "start_char": 3092,
+      "end_char": 3150
+    },
+    {
+      "text": "Review the system and its guidance, not individuals, and close the incident when the service is stable.",
+      "start_char": 3151,
+      "end_char": 3254
+    },
+    {
+      "text": "## Data Retention\n\nRaw events are available for a limited retention window, while daily aggregates remain searchable for longer.",
+      "start_char": 3256,
+      "end_char": 3384
+    },
+    {
+      "text": "The exact window is a workspace setting in this fictional example.",
+      "start_char": 3385,
+      "end_char": 3451
+    },
+    {
+      "text": "Export only the information needed for an approved investigation, and avoid placing sensitive values in labels or log messages.",
+      "start_char": 3452,
+      "end_char": 3579
+    },
+    {
+      "text": "Before deleting a workspace, confirm whether the team needs an export or another workspace depends on its queries.",
+      "start_char": 3581,
+      "end_char": 3695
+    },
+    {
+      "text": "Completed deletion cannot be reversed.",
+      "start_char": 3696,
+      "end_char": 3734
+    },
+    {
+      "text": "## Security Practices\n\nUse individual accounts and a second authentication factor wherever one is available.",
+      "start_char": 3736,
+      "end_char": 3844
+    },
+    {
+      "text": "Store collector credentials in a secret manager, rotate them after suspected exposure, and never commit them to source control.",
+      "start_char": 3845,
+      "end_char": 3972
+    },
+    {
+      "text": "Grant each service only the permissions it needs to send its own telemetry.",
+      "start_char": 3973,
+      "end_char": 4048
+    },
+    {
+      "text": "Review access and audit events regularly.",
+      "start_char": 4050,
+      "end_char": 4091
+    },
+    {
+      "text": "Report unexpected logins or permission changes with relevant timestamps, but never include secret values in an incident report.",
+      "start_char": 4092,
+      "end_char": 4219
+    },
+    {
+      "text": "## Maintenance and Change\n\nPlan platform changes during a staffed window and document the expected effect, validation steps, and rollback action.",
+      "start_char": 4221,
+      "end_char": 4366
+    },
+    {
+      "text": "Test configuration changes in a non-production workspace first.",
+      "start_char": 4367,
+      "end_char": 4430
+    },
+    {
+      "text": "Keep a copy of the current settings so that an operator can restore them if the new behavior is unexpected.",
+      "start_char": 4431,
+      "end_char": 4538
+    },
+    {
+      "text": "After a change, verify ingestion, queries, alerts, and access controls.",
+      "start_char": 4540,
+      "end_char": 4611
+    },
+    {
+      "text": "Update this handbook when a procedure changes.",
+      "start_char": 4612,
+      "end_char": 4658
+    }
+  ],
+  "similarities": [
+    0.45051515102386475,
+    0.3499862849712372,
+    0.3654211461544037,
+    0.2394246906042099,
+    0.3716388940811157,
+    -0.044577427208423615,
+    0.4518529176712036,
+    0.2762410640716553,
+    0.1256754994392395,
+    0.298602819442749,
+    0.011941850185394287,
+    0.16624273359775543,
+    0.30546706914901733,
+    0.0764264315366745,
+    0.3944706320762634,
+    0.07447796314954758,
+    0.12432961165904999,
+    0.24798893928527832,
+    0.12963497638702393,
+    0.351891428232193,
+    0.16697825491428375,
+    0.19610342383384705,
+    0.18839024007320404,
+    0.31582018733024597,
+    0.27659881114959717,
+    0.16685692965984344,
+    0.2499694526195526,
+    0.2756161689758301,
+    0.3038008511066437,
+    0.3499799370765686,
+    0.14790134131908417,
+    0.2817568778991699,
+    0.3174627423286438,
+    0.034597840160131454,
+    0.07660031318664551,
+    -0.01882147789001465,
+    0.304079532623291,
+    0.33186858892440796,
+    -0.013716541230678558,
+    0.34693753719329834,
+    0.1654518097639084,
+    0.1205393522977829,
+    0.34603047370910645,
+    0.13399311900138855,
+    0.33511632680892944,
+    0.3667328953742981,
+    0.36636799573898315,
+    0.48055505752563477
+  ],
+  "boundaries": [
+    5,
+    10,
+    13,
+    15,
+    16,
+    33,
+    34,
+    35,
+    38,
+    41
+  ],
+  "chunks": [
+    {
+      "text": "# Helios Labs Operations Handbook\n\nHelios Labs is fictional; this handbook describes a made-up observability platform for an educational example.\n\nThe Helios platform collects service health signals from applications and infrastructure. Teams use the console to review metrics, search logs, and follow traces across service boundaries. A workspace groups related services and sets the access rules used by its members.\n\nEach signal includes a timestamp, source, and labels such as environment, region, and team. Raw events are retained briefly; compact aggregates support longer trend analysis.",
+      "start_char": 0,
+      "end_char": 594,
+      "char_count": 594,
+      "start_sentence": 0,
+      "end_sentence": 6,
+      "sentence_count": 6
+    },
+    {
+      "text": "## Workspace Access\n\nWorkspace owners invite members by email and assign one of three roles. Viewers can explore dashboards, operators can create alerts, and owners can also manage members and workspace settings. Role changes take effect on the next request.\n\nUse separate workspaces for production and testing when teams need a strong boundary. Keep invitation links private, and review membership when people change teams.",
+      "start_char": 596,
+      "end_char": 1020,
+      "char_count": 424,
+      "start_sentence": 6,
+      "end_sentence": 11,
+      "sentence_count": 5
+    },
+    {
+      "text": "## Collecting Telemetry\n\nThe collector sends metrics, logs, and traces to an ingestion endpoint over an encrypted connection. Before onboarding a service, confirm that its clock is synchronized and that its resource labels follow the team naming guide. Inconsistent labels make cross-service searches harder.",
+      "start_char": 1022,
+      "end_char": 1330,
+      "char_count": 308,
+      "start_sentence": 11,
+      "end_sentence": 14,
+      "sentence_count": 3
+    },
+    {
+      "text": "Collectors buffer data during brief network interruptions, report queue depth, and retry with increasing delays. Check collector and destination health before changing retry settings.",
+      "start_char": 1332,
+      "end_char": 1515,
+      "char_count": 183,
+      "start_sentence": 14,
+      "end_sentence": 16,
+      "sentence_count": 2
+    },
+    {
+      "text": "## Dashboards and Queries\n\nDashboards present a saved set of charts and query results.",
+      "start_char": 1517,
+      "end_char": 1603,
+      "char_count": 86,
+      "start_sentence": 16,
+      "end_sentence": 17,
+      "sentence_count": 1
+    },
+    {
+      "text": "Start with a time range that includes the event of interest, then add filters for the affected service and environment. A narrow time range usually returns results faster and makes short-lived changes easier to see.\n\nQueries combine label filters with text search. Give saved queries clear names and note expected units; empty charts can indicate a time-range, label, or collector problem.\n\n## Alert Policies\n\nAn alert policy evaluates a query on a schedule and opens an alert when its condition remains true for the configured duration. Choose a condition that reflects user impact rather than a noisy internal fluctuation. Set a recovery condition so that the alert closes when the service returns to normal.\n\nBefore enabling a policy, preview recent data and confirm its notification route reaches the responsible team. Include a concise summary, dashboard link, and first troubleshooting step.\n\n## Responding to Incidents\n\nWhen an alert fires, the on-call operator acknowledges it and checks the linked chart, recent deployments, and related service health. Record the observed impact and the time it began. If the alert is not actionable, keep it open while gathering evidence rather than immediately silencing it.\n\nFor a broad outage, assign one person to coordinate updates and another to investigate. Share verified facts and the next update time in the incident channel. Avoid making several unrelated changes at once; a small, reversible change is easier to evaluate and undo.\n\nAfter recovery, capture the timeline and follow-up owners. Review the system and its guidance, not individuals, and close the incident when the service is stable.",
+      "start_char": 1604,
+      "end_char": 3254,
+      "char_count": 1650,
+      "start_sentence": 17,
+      "end_sentence": 34,
+      "sentence_count": 17
+    },
+    {
+      "text": "## Data Retention\n\nRaw events are available for a limited retention window, while daily aggregates remain searchable for longer.",
+      "start_char": 3256,
+      "end_char": 3384,
+      "char_count": 128,
+      "start_sentence": 34,
+      "end_sentence": 35,
+      "sentence_count": 1
+    },
+    {
+      "text": "The exact window is a workspace setting in this fictional example.",
+      "start_char": 3385,
+      "end_char": 3451,
+      "char_count": 66,
+      "start_sentence": 35,
+      "end_sentence": 36,
+      "sentence_count": 1
+    },
+    {
+      "text": "Export only the information needed for an approved investigation, and avoid placing sensitive values in labels or log messages.\n\nBefore deleting a workspace, confirm whether the team needs an export or another workspace depends on its queries. Completed deletion cannot be reversed.",
+      "start_char": 3452,
+      "end_char": 3734,
+      "char_count": 282,
+      "start_sentence": 36,
+      "end_sentence": 39,
+      "sentence_count": 3
+    },
+    {
+      "text": "## Security Practices\n\nUse individual accounts and a second authentication factor wherever one is available. Store collector credentials in a secret manager, rotate them after suspected exposure, and never commit them to source control. Grant each service only the permissions it needs to send its own telemetry.",
+      "start_char": 3736,
+      "end_char": 4048,
+      "char_count": 312,
+      "start_sentence": 39,
+      "end_sentence": 42,
+      "sentence_count": 3
+    },
+    {
+      "text": "Review access and audit events regularly. Report unexpected logins or permission changes with relevant timestamps, but never include secret values in an incident report.\n\n## Maintenance and Change\n\nPlan platform changes during a staffed window and document the expected effect, validation steps, and rollback action. Test configuration changes in a non-production workspace first. Keep a copy of the current settings so that an operator can restore them if the new behavior is unexpected.\n\nAfter a change, verify ingestion, queries, alerts, and access controls. Update this handbook when a procedure changes.",
+      "start_char": 4050,
+      "end_char": 4658,
+      "char_count": 608,
+      "start_sentence": 42,
+      "end_sentence": 49,
+      "sentence_count": 7
+    }
+  ]
+}

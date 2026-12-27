@@ -1,0 +1,76 @@
+{
+  "strategy": "recursive",
+  "parameters": {
+    "chunk_size": 500,
+    "overlap": 80
+  },
+  "document_chars": 4659,
+  "chunks": [
+    {
+      "text": "# Helios Labs Operations Handbook\n\nHelios Labs is fictional; this handbook describes a made-up observability platform for an educational example.\n\nThe Helios platform collects service health signals from applications and infrastructure. Teams use the console to review metrics, search logs, and follow traces across service boundaries. A workspace groups related services and sets the access rules used by its members.",
+      "start_char": 0,
+      "end_char": 418,
+      "char_count": 418
+    },
+    {
+      "text": "Each signal includes a timestamp, source, and labels such as environment, region, and team. Raw events are retained briefly; compact aggregates support longer trend analysis.\n\n## Workspace Access\n\nWorkspace owners invite members by email and assign one of three roles. Viewers can explore dashboards, operators can create alerts, and owners can also manage members and workspace settings. Role changes take effect on the next request.",
+      "start_char": 420,
+      "end_char": 854,
+      "char_count": 434
+    },
+    {
+      "text": "Use separate workspaces for production and testing when teams need a strong boundary. Keep invitation links private, and review membership when people change teams.\n\n## Collecting Telemetry\n\nThe collector sends metrics, logs, and traces to an ingestion endpoint over an encrypted connection. Before onboarding a service, confirm that its clock is synchronized and that its resource labels follow the team naming guide. Inconsistent labels make cross-service searches harder.",
+      "start_char": 856,
+      "end_char": 1330,
+      "char_count": 474
+    },
+    {
+      "text": "Collectors buffer data during brief network interruptions, report queue depth, and retry with increasing delays. Check collector and destination health before changing retry settings.\n\n## Dashboards and Queries\n\nDashboards present a saved set of charts and query results. Start with a time range that includes the event of interest, then add filters for the affected service and environment. A narrow time range usually returns results faster and makes short-lived changes easier to see.",
+      "start_char": 1332,
+      "end_char": 1819,
+      "char_count": 487
+    },
+    {
+      "text": "Queries combine label filters with text search. Give saved queries clear names and note expected units; empty charts can indicate a time-range, label, or collector problem.\n\n## Alert Policies\n\nAn alert policy evaluates a query on a schedule and opens an alert when its condition remains true for the configured duration. Choose a condition that reflects user impact rather than a noisy internal fluctuation. Set a recovery condition so that the alert closes when the service returns to normal.",
+      "start_char": 1821,
+      "end_char": 2314,
+      "char_count": 493
+    },
+    {
+      "text": "Before enabling a policy, preview recent data and confirm its notification route reaches the responsible team. Include a concise summary, dashboard link, and first troubleshooting step.\n\n## Responding to Incidents",
+      "start_char": 2316,
+      "end_char": 2529,
+      "char_count": 213
+    },
+    {
+      "text": "## Responding to Incidents\n\nWhen an alert fires, the on-call operator acknowledges it and checks the linked chart, recent deployments, and related service health. Record the observed impact and the time it began. If the alert is not actionable, keep it open while gathering evidence rather than immediately silencing it.",
+      "start_char": 2503,
+      "end_char": 2823,
+      "char_count": 320
+    },
+    {
+      "text": "For a broad outage, assign one person to coordinate updates and another to investigate. Share verified facts and the next update time in the incident channel. Avoid making several unrelated changes at once; a small, reversible change is easier to evaluate and undo.\n\nAfter recovery, capture the timeline and follow-up owners. Review the system and its guidance, not individuals, and close the incident when the service is stable.\n\n## Data Retention",
+      "start_char": 2825,
+      "end_char": 3273,
+      "char_count": 448
+    },
+    {
+      "text": "## Data Retention\n\nRaw events are available for a limited retention window, while daily aggregates remain searchable for longer. The exact window is a workspace setting in this fictional example. Export only the information needed for an approved investigation, and avoid placing sensitive values in labels or log messages.\n\nBefore deleting a workspace, confirm whether the team needs an export or another workspace depends on its queries. Completed deletion cannot be reversed.",
+      "start_char": 3256,
+      "end_char": 3734,
+      "char_count": 478
+    },
+    {
+      "text": "## Security Practices\n\nUse individual accounts and a second authentication factor wherever one is available. Store collector credentials in a secret manager, rotate them after suspected exposure, and never commit them to source control. Grant each service only the permissions it needs to send its own telemetry.\n\nReview access and audit events regularly. Report unexpected logins or permission changes with relevant timestamps, but never include secret values in an incident report.",
+      "start_char": 3736,
+      "end_char": 4219,
+      "char_count": 483
+    },
+    {
+      "text": "## Maintenance and Change\n\nPlan platform changes during a staffed window and document the expected effect, validation steps, and rollback action. Test configuration changes in a non-production workspace first. Keep a copy of the current settings so that an operator can restore them if the new behavior is unexpected.\n\nAfter a change, verify ingestion, queries, alerts, and access controls. Update this handbook when a procedure changes.",
+      "start_char": 4221,
+      "end_char": 4658,
+      "char_count": 437
+    }
+  ]
+}

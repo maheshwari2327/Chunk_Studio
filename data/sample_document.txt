@@ -1,0 +1,57 @@
+# Helios Labs Operations Handbook
+
+Helios Labs is fictional; this handbook describes a made-up observability platform for an educational example.
+
+The Helios platform collects service health signals from applications and infrastructure. Teams use the console to review metrics, search logs, and follow traces across service boundaries. A workspace groups related services and sets the access rules used by its members.
+
+Each signal includes a timestamp, source, and labels such as environment, region, and team. Raw events are retained briefly; compact aggregates support longer trend analysis.
+
+## Workspace Access
+
+Workspace owners invite members by email and assign one of three roles. Viewers can explore dashboards, operators can create alerts, and owners can also manage members and workspace settings. Role changes take effect on the next request.
+
+Use separate workspaces for production and testing when teams need a strong boundary. Keep invitation links private, and review membership when people change teams.
+
+## Collecting Telemetry
+
+The collector sends metrics, logs, and traces to an ingestion endpoint over an encrypted connection. Before onboarding a service, confirm that its clock is synchronized and that its resource labels follow the team naming guide. Inconsistent labels make cross-service searches harder.
+
+Collectors buffer data during brief network interruptions, report queue depth, and retry with increasing delays. Check collector and destination health before changing retry settings.
+
+## Dashboards and Queries
+
+Dashboards present a saved set of charts and query results. Start with a time range that includes the event of interest, then add filters for the affected service and environment. A narrow time range usually returns results faster and makes short-lived changes easier to see.
+
+Queries combine label filters with text search. Give saved queries clear names and note expected units; empty charts can indicate a time-range, label, or collector problem.
+
+## Alert Policies
+
+An alert policy evaluates a query on a schedule and opens an alert when its condition remains true for the configured duration. Choose a condition that reflects user impact rather than a noisy internal fluctuation. Set a recovery condition so that the alert closes when the service returns to normal.
+
+Before enabling a policy, preview recent data and confirm its notification route reaches the responsible team. Include a concise summary, dashboard link, and first troubleshooting step.
+
+## Responding to Incidents
+
+When an alert fires, the on-call operator acknowledges it and checks the linked chart, recent deployments, and related service health. Record the observed impact and the time it began. If the alert is not actionable, keep it open while gathering evidence rather than immediately silencing it.
+
+For a broad outage, assign one person to coordinate updates and another to investigate. Share verified facts and the next update time in the incident channel. Avoid making several unrelated changes at once; a small, reversible change is easier to evaluate and undo.
+
+After recovery, capture the timeline and follow-up owners. Review the system and its guidance, not individuals, and close the incident when the service is stable.
+
+## Data Retention
+
+Raw events are available for a limited retention window, while daily aggregates remain searchable for longer. The exact window is a workspace setting in this fictional example. Export only the information needed for an approved investigation, and avoid placing sensitive values in labels or log messages.
+
+Before deleting a workspace, confirm whether the team needs an export or another workspace depends on its queries. Completed deletion cannot be reversed.
+
+## Security Practices
+
+Use individual accounts and a second authentication factor wherever one is available. Store collector credentials in a secret manager, rotate them after suspected exposure, and never commit them to source control. Grant each service only the permissions it needs to send its own telemetry.
+
+Review access and audit events regularly. Report unexpected logins or permission changes with relevant timestamps, but never include secret values in an incident report.
+
+## Maintenance and Change
+
+Plan platform changes during a staffed window and document the expected effect, validation steps, and rollback action. Test configuration changes in a non-production workspace first. Keep a copy of the current settings so that an operator can restore them if the new behavior is unexpected.
+
+After a change, verify ingestion, queries, alerts, and access controls. Update this handbook when a procedure changes.

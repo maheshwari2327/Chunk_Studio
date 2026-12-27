@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive visual guide to four document chunking strategies used in RAG systems.">
+<title>ChunkStudio — Document Chunking Visualizer</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1018;--panel:#141b27;--panel2:#1b2534;--line:#2b384b;--text:#e8eef7;--muted:#a6b4c8;--accent:#6ee7c2;--warn:#ffcc70;--danger:#ff8282;--blue:#80b8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#17263a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 22px 64px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,4vw,3.5rem);margin:.3rem 0}h2{font-size:1.35rem;margin:0 0 14px}h3{font-size:1rem;margin:0 0 8px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}.intro{max-width:750px;color:var(--muted);margin:12px 0 24px}.fiction{padding:10px 14px;border:1px solid #745a2b;border-radius:10px;background:#332817;color:#ffe3a6}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}.panel,.card{background:linear-gradient(150deg,var(--panel),#111722);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 12px 34px #0002}.controls{position:sticky;top:14px}.field{margin:15px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:650;margin-bottom:6px}.field output{color:var(--accent);font-variant-numeric:tabular-nums}select,input[type=range]{width:100%}select,button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}input[type=range]{accent-color:var(--accent)}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.check{display:flex;gap:9px;align-items:center}.check input{accent-color:var(--accent);width:17px;height:17px}.hint,.muted{color:var(--muted);font-size:.88rem}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.mode{color:var(--accent);font-size:.84rem;font-weight:700}.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:var(--panel2);padding:11px;border-radius:10px}.stat b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}.stat span{font-size:.8rem;color:var(--muted)}.map{width:100%;height:104px;background:#0d131d;border-radius:9px}.document{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d131d;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.docmark{border-radius:2px;color:#10151d}.docmark.selectedmark{outline:2px solid #fff;filter:brightness(1.2)}.overlapmark{background-image:repeating-linear-gradient(135deg,#ffffff72 0 3px,transparent 3px 6px)!important;outline:1px solid #fff8}.scissors{color:#fff;background:#9a5b22}.chunks{display:grid;gap:10px}.chunk{border:1px solid var(--line);border-left:4px solid var(--chunk-color,#6ee7c2);border-radius:10px;padding:12px;background:#121a26;transition:transform .15s,border-color .15s}.chunk:hover,.chunk.active{border-color:var(--chunk-color,#6ee7c2);transform:translateX(2px)}.chunk-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem;margin-bottom:6px}.chunk p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.warning{padding:10px 12px;border-radius:9px;background:#332817;color:#ffe3a6;margin:7px 0;font-size:.9rem}.warning.bad{background:#351c22;color:#ffb0b0}.warning.good{background:#123126;color:#a7f2d8}.section{margin-top:18px}.analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.analysis article{background:var(--panel2);border-radius:10px;padding:13px}.analysis ul{margin:5px 0;padding-left:19px;color:var(--muted)}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}pre{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a0f16;padding:12px;border-radius:8px;font-size:.8rem;color:#d1e0f5}.footer{margin-top:24px;color:var(--muted);font-size:.88rem}
+.windowframe{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:9 5;animation:frameGlow 1.4s ease-in-out infinite alternate}.windowframe.reduced{animation:none}@keyframes frameGlow{to{stroke-width:6;opacity:.55}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.controls{position:static}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:22px 13px 45px}.analysis{grid-template-columns:1fr}.panel,.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.windowframe{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">RAG learning lab</div>
+  <h1>ChunkStudio</h1>
+  <p class="intro">See how four common strategies divide one document before its chunks are embedded and retrieved. Explore the boundaries, change parameters, and compare the trade-offs.</p>
+  <p class="fiction"><strong>Fictional sample:</strong> Helios Labs and every organization, incident, and detail in this example are synthetic.</p>
+
+  <div class="layout">
+    <aside class="panel controls" aria-label="Chunking controls">
+      <h2>Explore a strategy</h2>
+      <div class="field"><label for="strategy">Strategy</label><select id="strategy">
+        <option value="fixed_size">Fixed-size tokens</option><option value="recursive">Recursive (LangChain)</option><option value="structure">Structure-based</option><option value="semantic">Semantic</option>
+      </select></div>
+      <label class="check"><input id="actual" type="checkbox" checked><span>Show actual Python result</span></label>
+      <p class="hint">Turn this off to simulate the selected parameters in your browser.</p>
+      <div id="parameters"></div>
+      <div class="toolbar" aria-label="Chunk playback">
+        <button id="play" type="button">▶ Play</button><button id="step" type="button">Step</button><button id="replay" type="button">Replay</button><button id="all" type="button">Show all</button>
+      </div>
+      <div class="mode" id="mode-label" role="status"></div>
+      <div id="warnings" aria-live="polite"></div>
+      <div class="field"><h3>Show me a pitfall</h3><div id="presets" class="toolbar">
+        <button type="button" data-preset="small">Tiny chunks</button><button type="button" data-preset="large">Large chunks</button><button type="button" data-preset="limit">Over 256 tokens</button><button type="button" data-preset="overlap">Heavy overlap</button>
+      </div></div>
+    </aside>
+
+    <section>
+      <section class="panel">
+        <h2>At a glance</h2>
+        <div class="statgrid" id="stats"></div>
+        <h3>Where chunks sit in the document</h3>
+        <svg id="map" class="map" viewBox="0 0 1000 100" role="img" aria-label="Map of chunk positions in the document"></svg>
+      </section>
+      <section class="panel section">
+        <h2>Document preview</h2>
+        <p class="hint">Hover a chunk card to highlight its source text. Stripes indicate overlapping text.</p>
+        <div class="document" id="document"></div>
+      </section>
+      <section class="panel section">
+        <h2>Chunks <span class="muted" id="reveal-count"></span></h2>
+        <div class="chunks" id="chunks"></div>
+      </section>
+      <section class="panel section">
+        <h2>How the strategies work</h2>
+        <p class="muted">Tokenizers turn text into model-specific pieces; a word can become multiple tokens. A fixed window enforces a token budget, while overlap repeats context across neighboring windows. Recursive splitting prefers paragraph and line breaks before spaces. Structure-based splitting follows Markdown headings and keeps section metadata. Semantic splitting embeds sentences and cuts when adjacent meanings are dissimilar.</p>
+        <div class="analysis">
+          <article><h3>Fixed-size</h3><ul><li>Simple and predictable token budget.</li><li>Can cut words or sentences; ignores document layout.</li><li>Useful for baselines, logs, and strict model limits.</li></ul></article>
+          <article><h3>Recursive</h3><ul><li>Prefers natural separators while respecting a size limit.</li><li>Character-based by default; requested overlap is not guaranteed for every pair.</li><li>A practical general-purpose starting point.</li></ul></article>
+          <article><h3>Structure-based</h3><ul><li>Preserves author-defined headings and section context.</li><li>Depends on clean Markdown and may produce uneven chunks.</li><li>Useful for manuals and documentation search.</li></ul></article>
+          <article><h3>Semantic</h3><ul><li>Uses topic shifts rather than a fixed layout.</li><li>Embedding cost and threshold tuning can produce uneven sizes.</li><li>Consider a maximum-size cap in production pipelines.</li></ul></article>
+        </div>
+        <p class="hint">No strategy is universally best. This small synthetic example compares chunk boundaries only; it does not measure retrieval quality.</p>
+      </section>
+      <section class="panel section">
+        <h2>Python source</h2>
+        <label for="source-select" class="hint">Choose an exercise:</label>
+        <select id="source-select"><option value="fixed_size.py">fixed_size.py</option><option value="recursive_chunking.py">recursive_chunking.py</option><option value="structure_chunking.py">structure_chunking.py</option><option value="semantic_chunking.py">semantic_chunking.py</option></select>
+        <details><summary>Show embedded source code</summary><pre id="source-code"></pre></details>
+      </section>
+    </section>
+  </div>
+  <p class="footer">ChunkStudio is an educational example. Sentence splitting uses a simple regex; structure detection recognizes Markdown headings; no vector database is used.</p>
+</main>
+<script id="embedded-data" type="application/json">__EMBEDDED_DATA__</script>
+<script id="source-data" type="application/json">__SOURCE_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const data = JSON.parse(document.getElementById("embedded-data").textContent);
+  const sources = JSON.parse(document.getElementById("source-data").textContent);
+  const colors = ["#6ee7c2","#80b8ff","#ffb56b","#e7a4ff","#ffe074","#ff8291","#8de0ff","#b8e986","#ffa1d1","#b9a6ff"];
+  const $ = id => document.getElementById(id);
+  const state = {chunks:[], visible:0, timer:null, hover:-1};
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const mode = () => $("actual").checked ? "actual" : "simulation";
+
+  function control(label, id, min, max, step, value) {
+    const displayValue=id==="threshold"?Number(value).toFixed(6):value;
+    const exactValue=id==="threshold"?`data-exact="${value}"`:"";
+    return `<div class="field"><label for="${id}">${label}<output id="${id}-out">${displayValue}</output></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" ${exactValue} value="${value}"></div>`;
+  }
+  function renderControls() {
+    const key = $("strategy").value, p = data[key].parameters;
+    let html = "";
+    if (key === "fixed_size") html += control("Chunk size (tokens)", "chunk-size", 5, 300, 1, p.chunk_size) + control("Overlap (tokens)", "overlap", 0, Math.max(0, p.chunk_size - 1), 1, p.overlap);
+    if (key === "recursive") html += control("Chunk size (characters)", "chunk-size", 80, 1000, 1, p.chunk_size) + control("Overlap (characters)", "overlap", 0, Math.max(0, p.chunk_size - 1), 1, p.overlap);
+    if (key === "structure") html += control("Maximum characters", "max-chars", 100, 1000, 1, p.max_chars);
+    if (key === "semantic") html += control("Similarity threshold", "threshold", -1, 1, "any", p.threshold);
+    $("parameters").innerHTML = html;
+    for (const input of $("parameters").querySelectorAll("input")) input.addEventListener("input", () => {
+      $(input.id + "-out").value = input.value;
+      if (input.id === "chunk-size") {
+        const overlap = $("overlap");
+        overlap.max = Math.max(0, Number(input.value) - 1);
+        if (Number(overlap.value) > Number(overlap.max)) overlap.value = overlap.max;
+        $("overlap-out").value = overlap.value;
+      }
+      if (input.id === "threshold") $(input.id + "-out").value = Number(input.value).toFixed(6);
+      if (input.id === "threshold") input.dataset.changed = "true";
+      update();
+    });
+    lockControls();
+  }
+  function lockControls() {
+    $("parameters").querySelectorAll("input").forEach(input => input.disabled = mode() === "actual");
+    $("mode-label").textContent = mode() === "actual" ? "Actual Python result · controls locked" : "Browser simulation · adjustable";
+  }
+  function makeChunk(text, start, end, extra={}) {
+    return {text, start_char:start, end_char:end, char_count:text.length, ...extra};
+  }
+  function fixedSimulation() {
+    const offsets = data.fixed_size.token_offsets, text = data.document;
+    const size = Number($("chunk-size").value), overlap = Number($("overlap").value), step = size-overlap, chunks=[];
+    for(let first=0; first<offsets.length; first+=step) {
+      const last=Math.min(first+size,offsets.length), start=offsets[first][0], end=offsets[last-1][1];
+      chunks.push(makeChunk(text.slice(start,end),start,end,{start_token:first,end_token:last,token_count:last-first}));
+    }
+    return chunks;
+  }
+  function splitOnSeparator(text, separator) {
+    if(separator === "") return Array.from(text);
+    const parts=text.split(separator), result=[parts[0]];
+    for(let i=1;i<parts.length;i++) result.push(separator+parts[i]);
+    return result;
+  }
+  function mergeSplits(splits, chunkSize, overlap) {
+    const chunks=[], current=[]; let total=0;
+    for(const piece of splits) {
+      const length=piece.length;
+      if(total+length>chunkSize && current.length) {
+        const joined=current.join("").trim();
+        if(joined) chunks.push(joined);
+        while(total>overlap || (total+length>chunkSize && total>0)) total-=current.shift().length;
+      }
+      current.push(piece); total+=length;
+    }
+    const joined=current.join("").trim();
+    if(joined) chunks.push(joined);
+    return chunks;
+  }
+  function recursiveSplit(text, separators, chunkSize, overlap) {
+    let separator=separators[separators.length-1], remaining=[];
+    for(let i=0;i<separators.length;i++) {
+      if(separators[i]==="" || text.includes(separators[i])) { separator=separators[i]; remaining=separators.slice(i+1); break; }
+    }
+    const final=[], good=[];
+    const flush=()=>{ if(good.length) final.push(...mergeSplits(good,chunkSize,overlap)); good.length=0; };
+    for(const part of splitOnSeparator(text,separator)) {
+      if(part.length<chunkSize) good.push(part);
+      else {
+        flush();
+        if(remaining.length) final.push(...recursiveSplit(part,remaining,chunkSize,overlap));
+        else final.push(part);
+      }
+    }
+    flush();
+    return final;
+  }
+  function recursiveSimulation() {
+    const size=Number($("chunk-size").value), overlap=Number($("overlap").value), text=data.document;
+    const content=recursiveSplit(text,["\n\n","\n"," ",""],size,overlap), chunks=[]; let cursor=0;
+    for(const value of content) {
+      let start=text.indexOf(value,cursor); if(start<0) start=text.indexOf(value);
+      if(start<0) start=cursor;
+      chunks.push(makeChunk(value,start,start+value.length)); cursor=start+Math.max(1,value.length-overlap);
+    }
+    return chunks;
+  }
+  function structureSimulation() {
+    const text=data.document, max=Number($("max-chars").value), lines=text.split(/(?<=\n)/), heads=[];
+    let offset=0;
+    for(const line of lines) {
+      const match=line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if(match) heads.push({start:offset,bodyStart:offset+line.length,title:match[2],level:match[1].length});
+      offset+=line.length;
+    }
+    const result=[], path=[];
+    for(let i=0;i<heads.length;i++) {
+      const head=heads[i]; path.length=head.level-1; path.push(head.title);
+      const end=i+1<heads.length?heads[i+1].start:text.length, body=text.slice(head.bodyStart,end);
+      const paragraphs=[...body.matchAll(/\S(?:.*?\S)?(?=\n\s*\n|\s*$)/gs)].map(m=>({text:m[0],start:head.bodyStart+m.index}));
+      let pending=[], start=null;
+      const emit=()=>{if(!pending.length)return; const value=pending.map(p=>p.text).join("\n\n");result.push(makeChunk(value,start,start+value.length,{heading_path:path.join(" > ")}));pending=[];start=null;};
+      for(const para of paragraphs) {
+        const candidate=pending.map(p=>p.text).concat(para.text).join("\n\n");
+        if(pending.length && candidate.length>max) emit();
+        if(!pending.length) start=para.start;
+        pending.push(para);
+      }
+      emit();
+    }
+    return result;
+  }
+  function semanticSimulation() {
+    const input=$("threshold"), threshold=input.dataset.changed==="true"?Number(input.value):Number(input.dataset.exact), d=data.semantic, sentences=d.sentences, chunks=[];
+    let first=0;
+    const boundaries=d.similarities.map((score,index)=>score<threshold?index:-1).filter(index=>index>=0);
+    for(const boundary of boundaries.concat(sentences.length-1)) {
+      if(first>=sentences.length) break;
+      const last=boundary, selected=sentences.slice(first,last+1), start=selected[0].start_char, end=selected[selected.length-1].end_char;
+      chunks.push(makeChunk(data.document.slice(start,end),start,end,{start_sentence:first,end_sentence:last+1,sentence_count:selected.length}));
+      first=last+1;
+    }
+    return chunks;
+  }
+  function tokenCount(chunk) {
+    const offsets=data.fixed_size.token_offsets;
+    let count=0;
+    for(const [start,end] of offsets) if(end>chunk.start_char && start<chunk.end_char) count++;
+    return count;
+  }
+  function chunksForView() {
+    if(mode()==="actual") return data[$("strategy").value].chunks;
+    switch($("strategy").value) {
+      case "fixed_size": return fixedSimulation();
+      case "recursive": return recursiveSimulation();
+      case "structure": return structureSimulation();
+      case "semantic": return semanticSimulation();
+      default: return [];
+    }
+  }
+  function renderStats(chunks) {
+    const sizes=chunks.map(c=>c.char_count ?? c.text.length), total=sizes.reduce((a,b)=>a+b,0), average=sizes.length?total/sizes.length:0;
+    const intervals=chunks.map(c=>[c.start_char,c.end_char]).sort((a,b)=>a[0]-b[0]);
+    let covered=0, rangeStart=-1, rangeEnd=-1;
+    for(const [start,end] of intervals) {
+      if(rangeStart<0){rangeStart=start;rangeEnd=end;}
+      else if(start<=rangeEnd)rangeEnd=Math.max(rangeEnd,end);
+      else {covered+=rangeEnd-rangeStart;rangeStart=start;rangeEnd=end;}
+    }
+    if(rangeStart>=0)covered+=rangeEnd-rangeStart;
+    const duplicate=covered?total/covered:0;
+    const stats=[["Chunks",chunks.length],["Average size",average.toFixed(1)+" chars"],["Min / max",sizes.length?`${Math.min(...sizes)} / ${Math.max(...sizes)}`:"—"],["Duplication",duplicate.toFixed(2)+"×"]];
+    if($("strategy").value==="semantic") {
+      const headings=[...data.document.matchAll(/^#{1,6}\s/gm)].map(m=>m.index);
+      const found=chunks.slice(0,-1).filter((c,i)=>headings.some(position=>position>=c.end_char&&position<chunks[i+1].start_char)).length;
+      stats.push(["Heading boundaries",`${found} / ${Math.max(0,headings.length-1)}`]);
+    }
+    $("stats").innerHTML=stats.map(([label,value])=>`<div class="stat"><b>${escapeHtml(value)}</b><span>${escapeHtml(label)}</span></div>`).join("");
+    return {total,covered};
+  }
+  function renderMap(chunks) {
+    const svg=$("map"), length=data.document.length||1, rowHeight=31;
+    const shapes=chunks.map((c,i)=>{const x=Math.max(0,c.start_char/length*1000),w=Math.max(2,(c.end_char-c.start_char)/length*1000),y=8+(i%2)*rowHeight;return `<rect x="${x}" y="${y}" width="${Math.min(w,1000-x)}" height="20" rx="5" fill="${colors[i%colors.length]}" opacity="${state.visible>i?.88:.20}" stroke="${state.hover===i?"#fff":"none"}"><title>Chunk ${i+1}: characters ${c.start_char}–${c.end_char}</title></rect>`}).join("");
+    const current=state.visible?chunks[state.visible-1]:null;
+    const frame=current?`<rect class="windowframe" x="${Math.max(0,current.start_char/length*1000)}" y="${8+((state.visible-1)%2)*rowHeight}" width="${Math.max(2,(current.end_char-current.start_char)/length*1000)}" height="20" rx="5"/>`:"";
+    svg.innerHTML=`<line x1="0" y1="25" x2="1000" y2="25" stroke="#344357"/><line x1="0" y1="72" x2="1000" y2="72" stroke="#344357"/>`+shapes+frame;
+  }
+  function renderDocument(chunks) {
+    const points=new Set([0,data.document.length]);
+    const semanticCuts=$("strategy").value==="semantic"?new Set(chunks.slice(1).map(c=>c.start_char)):new Set();
+    chunks.forEach(c=>{points.add(Math.max(0,c.start_char));points.add(Math.min(data.document.length,c.end_char));});
+    const ordered=[...points].sort((a,b)=>a-b);
+    $("document").innerHTML=ordered.slice(0,-1).map((start,i)=>{
+      const end=ordered[i+1], active=chunks.map((c,index)=>({c,index})).filter(x=>x.c.start_char<end&&x.c.end_char>start);
+      if(!active.length)return escapeHtml(data.document.slice(start,end));
+      const index=active[active.length-1].index, overlap=active.length>1, selected=active.some(item=>item.index===state.hover);
+      const marker=semanticCuts.has(start)?" ✂ ":"";
+      return `<mark class="docmark ${overlap?"overlapmark":""} ${selected?"selectedmark":""}" style="background:${colors[index%colors.length]}" title="Chunk ${active.map(x=>x.index+1).join(", ")}">${marker}${escapeHtml(data.document.slice(start,end))}</mark>`;
+    }).join("");
+  }
+  function renderWarnings(chunks) {
+    const warnings=[];
+    for(let i=0;i<chunks.length;i++) {
+      const c=chunks[i], size=c.char_count??c.text.length, tokens=tokenCount(c);
+      if(size<80) warnings.push({bad:false,text:`Chunk ${i+1} is small (${size} characters). Very small chunks can lack useful context.`});
+      if(size>1200) warnings.push({bad:true,text:`Chunk ${i+1} is large (${size} characters); consider a smaller size or a maximum-size cap.`});
+      if(tokens>256) warnings.push({bad:true,text:`Chunk ${i+1} is about ${tokens} MiniLM tokens, above the 256-token model limit.`});
+    }
+    const sizeInput=$("chunk-size"), overlapInput=$("overlap");
+    if(sizeInput&&overlapInput&&Number(overlapInput.value)/Number(sizeInput.value)>.5) warnings.push({bad:true,text:"Overlap exceeds half the window, increasing repeated text and embedding cost."});
+    if(!warnings.length) warnings.push({good:true,text:"No size or overlap warnings for these settings."});
+    $("warnings").innerHTML=warnings.slice(0,5).map(w=>`<div class="warning ${w.bad?"bad":w.good?"good":""}">${escapeHtml(w.text)}</div>`).join("");
+  }
+  function renderChunks(chunks) {
+    state.chunks=chunks; state.visible=Math.min(state.visible,chunks.length);
+    $("reveal-count").textContent=`${state.visible} of ${chunks.length} shown`;
+    $("chunks").innerHTML=chunks.slice(0,state.visible).map((c,i)=>{
+      const size=c.token_count!==undefined?`${c.token_count} tokens`:c.sentence_count!==undefined?`${c.sentence_count} sentences`:`${c.char_count??c.text.length} chars`;
+      const meta=[size,`${c.start_char}–${c.end_char}`,c.heading_path].filter(Boolean).join(" · ");
+      return `<article class="chunk ${state.hover===i?"active":""}" style="--chunk-color:${colors[i%colors.length]}" data-index="${i}" tabindex="0"><div class="chunk-head"><strong>Chunk ${i+1}</strong><span>${escapeHtml(meta)}</span></div><p>${escapeHtml(c.text)}</p></article>`;
+    }).join("");
+    $("chunks").querySelectorAll(".chunk").forEach(card=>{
+      const setHover=()=>{state.hover=Number(card.dataset.index);renderMap(chunks);renderDocument(chunks);card.classList.add("active");};
+      const clear=()=>{state.hover=-1;renderMap(chunks);renderDocument(chunks);card.classList.remove("active");};
+      card.addEventListener("mouseenter",setHover);card.addEventListener("mouseleave",clear);card.addEventListener("focus",setHover);card.addEventListener("blur",clear);
+    });
+    renderStats(chunks); renderMap(chunks); renderDocument(chunks); renderWarnings(chunks);
+  }
+  function update() {
+    lockControls();
+    const all=chunksForView();
+    if(state.visible>all.length) state.visible=all.length;
+    renderChunks(all);
+  }
+  function stop() { if(state.timer){clearInterval(state.timer);state.timer=null;$("play").textContent="▶ Play";} }
+  $("strategy").addEventListener("change",()=>{stop();state.visible=1;renderControls();update();});
+  $("actual").addEventListener("change",()=>{stop();lockControls();update();});
+  $("step").addEventListener("click",()=>{stop();state.visible=Math.min(state.visible+1,state.chunks.length);renderChunks(state.chunks);});
+  $("all").addEventListener("click",()=>{stop();state.visible=state.chunks.length;renderChunks(state.chunks);});
+  $("replay").addEventListener("click",()=>{stop();state.visible=0;renderChunks(state.chunks);});
+  $("play").addEventListener("click",()=>{if(state.timer){stop();return;}if(state.visible>=state.chunks.length)state.visible=0;$("play").textContent="❚❚ Pause";state.timer=setInterval(()=>{state.visible=Math.min(state.visible+1,state.chunks.length);renderChunks(state.chunks);if(state.visible>=state.chunks.length)stop();},700);});
+  $("source-select").addEventListener("change",()=>{$("source-code").textContent=sources[$("source-select").value]||"Source unavailable.";});
+  $("presets").addEventListener("click",event=>{
+    const button=event.target.closest("button[data-preset]");
+    if(!button)return;
+    const preset=button.dataset.preset, values=preset==="small"?[10,0]:preset==="large"||preset==="limit"?[300,0]:[100,80];
+    $("strategy").value="fixed_size"; $("actual").checked=false; state.visible=1; renderControls();
+    const size=$("chunk-size"), overlap=$("overlap");
+    size.value=values[0]; size.dispatchEvent(new Event("input",{bubbles:true}));
+    overlap.value=values[1]; overlap.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  $("source-code").textContent=sources[$("source-select").value]||"";
+  renderControls(); state.visible=1; update();
+})();
+</script>
+</body>
+</html>

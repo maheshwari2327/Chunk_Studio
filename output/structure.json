@@ -1,0 +1,79 @@
+{
+  "strategy": "structure",
+  "parameters": {
+    "max_chars": 600
+  },
+  "document_chars": 4659,
+  "chunks": [
+    {
+      "text": "Helios Labs is fictional; this handbook describes a made-up observability platform for an educational example.\n\nThe Helios platform collects service health signals from applications and infrastructure. Teams use the console to review metrics, search logs, and follow traces across service boundaries. A workspace groups related services and sets the access rules used by its members.\n\nEach signal includes a timestamp, source, and labels such as environment, region, and team. Raw events are retained briefly; compact aggregates support longer trend analysis.",
+      "start_char": 35,
+      "end_char": 594,
+      "char_count": 559,
+      "heading_path": "Helios Labs Operations Handbook"
+    },
+    {
+      "text": "Workspace owners invite members by email and assign one of three roles. Viewers can explore dashboards, operators can create alerts, and owners can also manage members and workspace settings. Role changes take effect on the next request.\n\nUse separate workspaces for production and testing when teams need a strong boundary. Keep invitation links private, and review membership when people change teams.",
+      "start_char": 617,
+      "end_char": 1020,
+      "char_count": 403,
+      "heading_path": "Helios Labs Operations Handbook > Workspace Access"
+    },
+    {
+      "text": "The collector sends metrics, logs, and traces to an ingestion endpoint over an encrypted connection. Before onboarding a service, confirm that its clock is synchronized and that its resource labels follow the team naming guide. Inconsistent labels make cross-service searches harder.\n\nCollectors buffer data during brief network interruptions, report queue depth, and retry with increasing delays. Check collector and destination health before changing retry settings.",
+      "start_char": 1047,
+      "end_char": 1515,
+      "char_count": 468,
+      "heading_path": "Helios Labs Operations Handbook > Collecting Telemetry"
+    },
+    {
+      "text": "Dashboards present a saved set of charts and query results. Start with a time range that includes the event of interest, then add filters for the affected service and environment. A narrow time range usually returns results faster and makes short-lived changes easier to see.\n\nQueries combine label filters with text search. Give saved queries clear names and note expected units; empty charts can indicate a time-range, label, or collector problem.",
+      "start_char": 1544,
+      "end_char": 1993,
+      "char_count": 449,
+      "heading_path": "Helios Labs Operations Handbook > Dashboards and Queries"
+    },
+    {
+      "text": "An alert policy evaluates a query on a schedule and opens an alert when its condition remains true for the configured duration. Choose a condition that reflects user impact rather than a noisy internal fluctuation. Set a recovery condition so that the alert closes when the service returns to normal.\n\nBefore enabling a policy, preview recent data and confirm its notification route reaches the responsible team. Include a concise summary, dashboard link, and first troubleshooting step.",
+      "start_char": 2014,
+      "end_char": 2501,
+      "char_count": 487,
+      "heading_path": "Helios Labs Operations Handbook > Alert Policies"
+    },
+    {
+      "text": "When an alert fires, the on-call operator acknowledges it and checks the linked chart, recent deployments, and related service health. Record the observed impact and the time it began. If the alert is not actionable, keep it open while gathering evidence rather than immediately silencing it.\n\nFor a broad outage, assign one person to coordinate updates and another to investigate. Share verified facts and the next update time in the incident channel. Avoid making several unrelated changes at once; a small, reversible change is easier to evaluate and undo.",
+      "start_char": 2531,
+      "end_char": 3090,
+      "char_count": 559,
+      "heading_path": "Helios Labs Operations Handbook > Responding to Incidents"
+    },
+    {
+      "text": "After recovery, capture the timeline and follow-up owners. Review the system and its guidance, not individuals, and close the incident when the service is stable.",
+      "start_char": 3092,
+      "end_char": 3254,
+      "char_count": 162,
+      "heading_path": "Helios Labs Operations Handbook > Responding to Incidents"
+    },
+    {
+      "text": "Raw events are available for a limited retention window, while daily aggregates remain searchable for longer. The exact window is a workspace setting in this fictional example. Export only the information needed for an approved investigation, and avoid placing sensitive values in labels or log messages.\n\nBefore deleting a workspace, confirm whether the team needs an export or another workspace depends on its queries. Completed deletion cannot be reversed.",
+      "start_char": 3275,
+      "end_char": 3734,
+      "char_count": 459,
+      "heading_path": "Helios Labs Operations Handbook > Data Retention"
+    },
+    {
+      "text": "Use individual accounts and a second authentication factor wherever one is available. Store collector credentials in a secret manager, rotate them after suspected exposure, and never commit them to source control. Grant each service only the permissions it needs to send its own telemetry.\n\nReview access and audit events regularly. Report unexpected logins or permission changes with relevant timestamps, but never include secret values in an incident report.",
+      "start_char": 3759,
+      "end_char": 4219,
+      "char_count": 460,
+      "heading_path": "Helios Labs Operations Handbook > Security Practices"
+    },
+    {
+      "text": "Plan platform changes during a staffed window and document the expected effect, validation steps, and rollback action. Test configuration changes in a non-production workspace first. Keep a copy of the current settings so that an operator can restore them if the new behavior is unexpected.\n\nAfter a change, verify ingestion, queries, alerts, and access controls. Update this handbook when a procedure changes.",
+      "start_char": 4248,
+      "end_char": 4658,
+      "char_count": 410,
+      "heading_path": "Helios Labs Operations Handbook > Maintenance and Change"
+    }
+  ]
+}
